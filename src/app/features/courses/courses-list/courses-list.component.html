@@ -1,0 +1,105 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Todos los <span class="gradient-text">Cursos</span></h1>
+    <p>Encuentra el curso perfecto para dominar las matemáticas que necesitas</p>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input [(ngModel)]="search" (ngModelChange)="applyFilters()" placeholder="Buscar curso...">
+    </div>
+  </div>
+</div>
+
+<div class="container page-body">
+  <aside class="filters">
+    <h3>Filtros</h3>
+
+    <div class="filter-group">
+      <label>Categoría</label>
+      @for (cat of categories; track cat.value) {
+        <label class="checkbox-label">
+          <input type="radio" name="cat" [value]="cat.value" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          {{ cat.label }}
+        </label>
+      }
+    </div>
+
+    <div class="filter-group">
+      <label>Nivel</label>
+      @for (lvl of levels; track lvl.value) {
+        <label class="checkbox-label">
+          <input type="radio" name="lvl" [value]="lvl.value" [(ngModel)]="selectedLevel" (change)="applyFilters()">
+          {{ lvl.label }}
+        </label>
+      }
+    </div>
+
+    <div class="filter-group">
+      <label>Precio</label>
+      @for (p of priceFilters; track p.value) {
+        <label class="checkbox-label">
+          <input type="radio" name="price" [value]="p.value" [(ngModel)]="selectedPrice" (change)="applyFilters()">
+          {{ p.label }}
+        </label>
+      }
+    </div>
+
+    <button class="btn-clear" (click)="clearFilters()">Limpiar filtros</button>
+  </aside>
+
+  <div class="courses-content">
+    <div class="results-header">
+      <span>{{ filteredCourses().length }} cursos encontrados</span>
+      <select [(ngModel)]="sortBy" (change)="applyFilters()">
+        <option value="featured">Más populares</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="rating">Mejor valorados</option>
+      </select>
+    </div>
+
+    <div class="courses-grid">
+      @for (course of filteredCourses(); track course.id) {
+        <div class="course-card" [routerLink]="['/cursos', course.slug]">
+          <div class="card-thumb">
+            @if (course.thumbnailUrl) {
+              <img [src]="course.thumbnailUrl" [alt]="course.title" loading="lazy" class="thumb-img">
+            } @else {
+              <div class="thumb-placeholder"><i class="fas fa-calculator"></i></div>
+            }
+            <div class="card-level" [class]="course.level">{{ levelLabel(course.level) }}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-category">{{ categoryLabel(course.category) }}</div>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.shortDescription }}</p>
+            <div class="card-meta">
+              <span><i class="fas fa-user"></i> {{ course.instructorName }}</span>
+              <span><i class="fas fa-pencil-alt"></i> {{ course.totalExercises || 0 }} ejercicios</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price">
+                <strong>{{ course.price === 0 ? 'Gratis' : '$' + course.price }}</strong>
+                @if (course.originalPrice > course.price) {
+                  <span class="original">${{ course.originalPrice }}</span>
+                }
+              </div>
+              <div class="card-rating">
+                <i class="fas fa-star"></i>
+                {{ (course.rating || 4.8).toFixed(1) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredCourses().length === 0) {
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <h3>No se encontraron cursos</h3>
+        <p>Prueba con otros filtros o términos de búsqueda</p>
+        <button class="btn-primary-sm" (click)="clearFilters()">Ver todos los cursos</button>
+      </div>
+    }
+  </div>
+</div>

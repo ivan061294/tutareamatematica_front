@@ -1,0 +1,136 @@
+@if (loading()) {
+  <div class="loading-page">
+    <div class="spinner"></div>
+  </div>
+} @else if (course()) {
+  <div class="course-detail">
+    <!-- HERO -->
+    <div class="course-hero">
+      <div class="container hero-content">
+        <div class="course-info">
+          <div class="breadcrumb">
+            <a routerLink="/cursos">Cursos</a>
+            <span>/</span>
+            <span>{{ categoryLabel(course()!.category) }}</span>
+          </div>
+          <div class="course-badges">
+            <span class="badge-level" [class]="course()!.level">{{ levelLabel(course()!.level) }}</span>
+            @if (course()!.isFeatured) { <span class="badge-hot"><i class="fas fa-fire"></i> Popular</span> }
+          </div>
+          <h1>{{ course()!.title }}</h1>
+          <p class="course-short-desc">{{ course()!.shortDescription }}</p>
+
+          <div class="course-meta-row">
+            <div class="meta-rating">
+              <span class="rating-num">{{ (course()!.rating || 4.9).toFixed(1) }}</span>
+              <div class="stars">
+                @for (s of [1,2,3,4,5]; track s) {
+                  <i class="fas fa-star" [class.filled]="s <= (course()!.rating || 5)"></i>
+                }
+              </div>
+              <span>({{ course()!.reviewCount || 0 }} reseñas)</span>
+            </div>
+            <span class="meta-sep">|</span>
+            <span><i class="fas fa-user-graduate"></i> {{ course()!.studentCount || 0 }} estudiantes</span>
+            <span class="meta-sep">|</span>
+            <span><i class="fas fa-user-tie"></i> {{ course()!.instructorName }}</span>
+          </div>
+        </div>
+
+        <!-- Purchase Card -->
+        <div class="purchase-card">
+          <div class="pc-thumb">
+            @if (course()!.thumbnailUrl) {
+              <img [src]="course()!.thumbnailUrl" [alt]="course()!.title" class="pc-thumb-img">
+            } @else {
+              <div class="thumb-placeholder-big"><i class="fas fa-calculator"></i></div>
+            }
+          </div>
+          <div class="pc-body">
+            <div class="pc-price">
+              <span class="price-main">{{ course()!.price === 0 ? 'Gratis' : '$' + course()!.price }}</span>
+              @if (course()!.originalPrice > course()!.price) {
+                <span class="price-orig">${{ course()!.originalPrice }}</span>
+                <span class="price-discount">-{{ discount() }}%</span>
+              }
+            </div>
+
+            @if (auth.isLoggedIn() && auth.isEnrolled(course()!.id)) {
+              <div class="enrolled-badge">
+                <i class="fas fa-check-circle"></i> Ya estás inscrito
+              </div>
+              <a routerLink="/dashboard" class="btn-enroll">Ir al Curso</a>
+            } @else if (auth.isLoggedIn()) {
+              <button class="btn-enroll" (click)="buyCourse()" [disabled]="processing()">
+                @if (processing()) { <i class="fas fa-spinner fa-spin"></i> }
+                {{ course()!.price === 0 ? 'Inscribirse Gratis' : 'Comprar Curso' }}
+              </button>
+            } @else {
+              <a routerLink="/auth/registro" class="btn-enroll">
+                {{ course()!.price === 0 ? 'Inscribirse Gratis' : 'Comprar Curso' }}
+              </a>
+            }
+
+            <div class="pc-guarantee">
+              <i class="fas fa-shield-alt"></i>
+              Garantía de devolución 30 días
+            </div>
+
+            <div class="pc-includes">
+              <h4>Este curso incluye:</h4>
+              <div class="include-item"><i class="fas fa-video"></i> {{ course()!.totalVideos || 0 }} videos HD</div>
+              <div class="include-item"><i class="fas fa-clock"></i> {{ course()!.totalHours || 0 }} horas de contenido</div>
+              <div class="include-item"><i class="fas fa-pencil-alt"></i> {{ course()!.totalExercises || 0 }} ejercicios</div>
+              <div class="include-item"><i class="fas fa-infinity"></i> Acceso de por vida</div>
+              <div class="include-item"><i class="fas fa-certificate"></i> Certificado digital</div>
+              <div class="include-item"><i class="fas fa-mobile-alt"></i> Acceso en móvil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container course-body">
+      <div class="course-main">
+        <section class="course-section">
+          <h2>Lo que aprenderás</h2>
+          <div class="learn-grid">
+            @for (item of course()!.whatYouLearn; track item) {
+              <div class="learn-item">
+                <i class="fas fa-check"></i>
+                <span>{{ item }}</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h2>Descripción del Curso</h2>
+          <p class="course-desc">{{ course()!.description }}</p>
+        </section>
+
+        <section class="course-section">
+          <h2>Temas del Curso</h2>
+          <div class="topics-list">
+            @for (topic of course()!.topics; track topic; let i = $index) {
+              <div class="topic-item">
+                <div class="topic-num">{{ i + 1 }}</div>
+                <span>{{ topic }}</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h2>Requisitos</h2>
+          <ul class="req-list">
+            @for (req of course()!.requirements; track req) {
+              <li>{{ req }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+}

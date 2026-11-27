@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;31eab7ee100ba5ae769a1eab0fbdf50472729804e01607fdf2216cc82baf11ac;C:/Users/JUAN GASPAR/Documents/tutareamatematica/front-angular/src/app/shared/layout/layout.component.ts"],
+  "sourcesContent": ["\n    .main-content { min-height: calc(100vh - 70px); }\n  "],
+  "mappings": ";AACI,CAAC;AAAe,cAAY,KAAK,MAAM,EAAE;AAAO;",
+  "names": []
+}

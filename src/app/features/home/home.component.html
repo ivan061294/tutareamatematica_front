@@ -1,0 +1,407 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="math-float f1">∫</div>
+    <div class="math-float f2">π</div>
+    <div class="math-float f3">∑</div>
+    <div class="math-float f4">√</div>
+    <div class="math-float f5">∞</div>
+    <div class="math-float f6">Δ</div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Plataforma líder de matemáticas online
+      </div>
+
+      <h1 class="hero-title">
+        Domina las
+        <span class="gradient-text">Matemáticas</span>
+        de una vez por todas
+      </h1>
+
+      <p class="hero-desc">
+        +500 ejercicios resueltos paso a paso, videos HD, exámenes interactivos
+        y asistencia con IA. Todo lo que necesitas para sobresalir.
+      </p>
+
+      <div class="hero-cta">
+        <a routerLink="/auth/registro" class="btn-hero-primary">
+          <i class="fas fa-rocket"></i> Empezar Gratis Ahora
+        </a>
+        <a routerLink="/cursos" class="btn-hero-secondary">
+          <i class="fas fa-play"></i> Ver Cursos
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>+{{ stats().students | number }}</strong><span>Estudiantes</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><strong>+{{ stats().exercises }}</strong><span>Ejercicios</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><strong>4.9 ★</strong><span>Calificación</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><strong>24/7</strong><span>Disponible</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="math-card mc1">
+        <div class="mc-label">Polinomio Homogéneo</div>
+        <div class="mc-formula">x²y + xy² + y³</div>
+      </div>
+      <div class="math-card mc2">
+        <div class="mc-label">Derivada</div>
+        <div class="mc-formula">f'(x) = 3x² - 2x + 5</div>
+      </div>
+      <div class="math-card mc3">
+        <div class="mc-label">Integral</div>
+        <div class="mc-formula">∫ x² dx = x³/3 + C</div>
+      </div>
+      <div class="math-card mc4">
+        <div class="mc-label">Identidad de Euler</div>
+        <div class="mc-formula">e^(iπ) + 1 = 0</div>
+      </div>
+      <div class="hero-badge-float">
+        <i class="fas fa-brain"></i>
+        <div>
+          <strong>IA Integrada</strong>
+          <span>Asistente 24/7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="band-container">
+    <div class="band-item">
+      <i class="fas fa-graduation-cap"></i>
+      <div><strong>+{{ stats().students | number }}</strong><span>Estudiantes Activos</span></div>
+    </div>
+    <div class="band-item">
+      <i class="fas fa-book-open"></i>
+      <div><strong>+{{ stats().courses }}</strong><span>Cursos Disponibles</span></div>
+    </div>
+    <div class="band-item">
+      <i class="fas fa-pencil-alt"></i>
+      <div><strong>+{{ stats().exercises }}</strong><span>Ejercicios Resueltos</span></div>
+    </div>
+    <div class="band-item">
+      <i class="fas fa-video"></i>
+      <div><strong>+200</strong><span>Videos HD</span></div>
+    </div>
+    <div class="band-item">
+      <i class="fas fa-star"></i>
+      <div><strong>4.9/5</strong><span>Calificación Media</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COURSES -->
+<section class="section courses-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Nuestros Cursos</div>
+      <h2>Aprende con los Mejores <span class="gradient-text">Cursos de Matemáticas</span></h2>
+      <p>Contenido diseñado por expertos, con ejercicios prácticos y evaluaciones continuas</p>
+    </div>
+
+    <div class="category-tabs">
+      @for (cat of categories; track cat.value) {
+        <button class="tab-btn" [class.active]="activeCategory() === cat.value"
+          (click)="filterCourses(cat.value)">
+          <i [class]="cat.icon"></i> {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="courses-grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="course-card skeleton"></div>
+        }
+      </div>
+    } @else {
+      <div class="courses-grid">
+        @for (course of filteredCourses(); track course.id) {
+          <div class="course-card" [routerLink]="['/cursos', course.slug]">
+            <div class="card-thumb">
+              <img [src]="course.thumbnailUrl || '/assets/course-placeholder.svg'" [alt]="course.title" loading="lazy">
+              <div class="card-level" [class]="course.level">{{ levelLabel(course.level) }}</div>
+              @if (course.isFeatured) {
+                <div class="card-featured"><i class="fas fa-fire"></i> Popular</div>
+              }
+            </div>
+            <div class="card-body">
+              <div class="card-category">{{ categoryLabel(course.category) }}</div>
+              <h3 class="card-title">{{ course.title }}</h3>
+              <p class="card-desc">{{ course.shortDescription }}</p>
+              <div class="card-meta">
+                <span><i class="fas fa-book"></i> {{ course.totalLessons || 0 }} lecciones</span>
+                <span><i class="fas fa-pencil-alt"></i> {{ course.totalExercises || 0 }} ejercicios</span>
+                <span><i class="fas fa-clock"></i> {{ course.totalHours || 0 }}h</span>
+              </div>
+              <div class="card-rating">
+                <div class="stars">
+                  @for (s of [1,2,3,4,5]; track s) {
+                    <i class="fas fa-star" [class.filled]="s <= (course.rating || 5)"></i>
+                  }
+                </div>
+                <span>{{ (course.rating || 5).toFixed(1) }} ({{ course.reviewCount || 0 }})</span>
+              </div>
+              <div class="card-footer">
+                <div class="card-price">
+                  <span class="price-current">{{ course.price === 0 ? 'Gratis' : '$' + course.price }}</span>
+                  @if (course.originalPrice > course.price) {
+                    <span class="price-original">${{ course.originalPrice }}</span>
+                    <span class="price-badge">-{{ discount(course) }}%</span>
+                  }
+                </div>
+                <button class="btn-card">Ver Curso →</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="section-cta">
+      <a routerLink="/cursos" class="btn-primary-lg">
+        Ver Todos los Cursos <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-text">
+        <div class="section-tag">¿Por qué MathPro?</div>
+        <h2>La plataforma diseñada para que <span class="gradient-text">realmente aprendas</span></h2>
+        <p>No solo teoría. Aprendes haciendo, con feedback inmediato y seguimiento de tu progreso.</p>
+        <div class="why-features">
+          @for (feat of features; track feat.title) {
+            <div class="why-feat">
+              <div class="feat-icon"><i [class]="feat.icon"></i></div>
+              <div>
+                <strong>{{ feat.title }}</strong>
+                <p>{{ feat.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+        <a routerLink="/auth/registro" class="btn-primary-lg">
+          Crear Cuenta Gratis <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="why-visual">
+        <div class="progress-card">
+          <div class="pc-header">
+            <img src="https://ui-avatars.com/api/?name=Ana+García&background=6366f1&color=fff" alt="Ana">
+            <div>
+              <strong>Ana García</strong>
+              <span>Estudiante de Ingeniería</span>
+            </div>
+            <div class="pc-streak"><i class="fas fa-fire"></i> 15 días</div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-progress-item">
+              <span>Cálculo I</span>
+              <div class="pc-bar"><div class="pc-fill" style="width: 85%"></div></div>
+              <span>85%</span>
+            </div>
+            <div class="pc-progress-item">
+              <span>Álgebra Lineal</span>
+              <div class="pc-bar"><div class="pc-fill" style="width: 60%"></div></div>
+              <span>60%</span>
+            </div>
+            <div class="pc-progress-item">
+              <span>Estadística</span>
+              <div class="pc-bar"><div class="pc-fill" style="width: 40%"></div></div>
+              <span>40%</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <div class="pc-achievement"><i class="fas fa-trophy"></i> 12 logros desbloqueados</div>
+            <div class="pc-exercises">
+              <span class="ex-num">142</span>
+              <span>ejercicios completados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE EXERCISE -->
+<section class="section exercise-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Ejercicio Interactivo</div>
+      <h2>Practica y valida tu conocimiento <span class="gradient-text">al instante</span></h2>
+    </div>
+
+    <div class="exercise-demo">
+      <div class="ex-problem">
+        <div class="ex-badge">
+          <i class="fas fa-calculator"></i>
+          <span>Álgebra · Nivel: Medio</span>
+        </div>
+        <h3>{{ currentExercise().question }}</h3>
+        <div class="ex-options">
+          @for (opt of currentExercise().options; track opt.id) {
+            <button class="ex-option"
+              [class.selected]="selectedAnswer() === opt.id"
+              [class.correct]="showResult() && opt.id === currentExercise().correct && selectedAnswer() !== null"
+              [class.wrong]="showResult() && selectedAnswer() === opt.id && opt.id !== currentExercise().correct"
+              [disabled]="showResult()"
+              (click)="selectAnswer(opt.id)">
+              <span class="opt-letter">{{ opt.letter }}</span>
+              {{ opt.text }}
+            </button>
+          }
+        </div>
+
+        @if (!showResult()) {
+          <button class="btn-submit" [disabled]="!selectedAnswer()" (click)="checkAnswer()">
+            Verificar Respuesta
+          </button>
+        } @else {
+          <div class="ex-result" [class.correct]="isCorrect()" [class.wrong]="!isCorrect()">
+            <i [class]="isCorrect() ? 'fas fa-check-circle' : 'fas fa-times-circle'"></i>
+            <div>
+              <strong>{{ isCorrect() ? '¡Correcto!' : 'Incorrecto' }}</strong>
+              <p>{{ currentExercise().explanation }}</p>
+            </div>
+          </div>
+          <button class="btn-submit" (click)="nextExercise()">
+            Siguiente Ejercicio <i class="fas fa-arrow-right"></i>
+          </button>
+        }
+      </div>
+
+      <div class="ex-sidebar">
+        <div class="ex-info-card">
+          <i class="fas fa-chart-line"></i>
+          <div>
+            <strong>Tu rendimiento</strong>
+            <span>{{ correctCount() }}/{{ totalAnswered() }} correctas</span>
+          </div>
+        </div>
+        <div class="ex-cta-card">
+          <h4>¿Quieres más ejercicios?</h4>
+          <p>Accede a +500 ejercicios con soluciones paso a paso</p>
+          <a routerLink="/auth/registro" class="btn-primary-sm">
+            Acceder Gratis
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Testimonios</div>
+      <h2>Lo que dicen nuestros <span class="gradient-text">estudiantes</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="testimonial-card">
+          <div class="t-stars">
+            @for (s of [1,2,3,4,5]; track s) { <i class="fas fa-star"></i> }
+          </div>
+          <p class="t-text">"{{ t.text }}"</p>
+          <div class="t-author">
+            <img [src]="t.avatar" [alt]="t.name">
+            <div>
+              <strong>{{ t.name }}</strong>
+              <span>{{ t.role }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Precios</div>
+      <h2>Invierte en tu <span class="gradient-text">futuro académico</span></h2>
+      <p>Elige el plan que mejor se adapte a tus necesidades</p>
+    </div>
+
+    <div class="pricing-grid">
+      @for (plan of plans; track plan.name) {
+        <div class="pricing-card" [class.featured]="plan.featured">
+          @if (plan.featured) {
+            <div class="plan-badge">Más Popular</div>
+          }
+          <div class="plan-header">
+            <div class="plan-icon"><i [class]="plan.icon"></i></div>
+            <h3>{{ plan.name }}</h3>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">{{ plan.price }}</span>
+              <span class="price-period">/{{ plan.period }}</span>
+            </div>
+            <p class="plan-desc">{{ plan.desc }}</p>
+          </div>
+          <ul class="plan-features">
+            @for (f of plan.features; track f) {
+              <li><i class="fas fa-check"></i> {{ f }}</li>
+            }
+          </ul>
+          <a [routerLink]="plan.cta === 'Ver Cursos' ? '/cursos' : '/auth/registro'"
+            class="btn-plan" [class.btn-plan-featured]="plan.featured">
+            {{ plan.cta }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-orbs">
+    <div class="cta-orb co1"></div>
+    <div class="cta-orb co2"></div>
+  </div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>¿Listo para dominar las matemáticas?</h2>
+      <p>Únete a más de {{ stats().students | number }} estudiantes que ya están aprendiendo con MathPro</p>
+      <div class="cta-actions">
+        <a routerLink="/auth/registro" class="btn-hero-primary">
+          <i class="fas fa-rocket"></i> Comenzar Ahora — Es Gratis
+        </a>
+        <a routerLink="/cursos" class="btn-hero-ghost">
+          Explorar Cursos
+        </a>
+      </div>
+      <div class="cta-trust">
+        <span><i class="fas fa-shield-alt"></i> Sin tarjeta requerida</span>
+        <span><i class="fas fa-undo"></i> Garantía 30 días</span>
+        <span><i class="fas fa-lock"></i> Pago seguro</span>
+      </div>
+    </div>
+  </div>
+</section>
